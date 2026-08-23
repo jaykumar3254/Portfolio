@@ -1,38 +1,53 @@
-# Jaykumar Pardeshi — The Iron Throne
+# Jaykumar Pardeshi — Legendary Portfolio V6
 
-A dark, cinematic, Westeros-inspired developer portfolio for GitHub Pages.
+## Why this is a rebuild
+The previous versions experimented with wheel locking, discrete realm states, horizontal camera stages and multiple animation controllers. That produced visible jumps and competing motion.
 
-### Included
-- Original medieval/dark-fantasy visual system
-- House-inspired heraldic cards
-- Animated watcher/eye centerpiece
-- GSAP entrance and scroll choreography
-- Cursor glow, magnetic buttons and parallax
-- Responsive mobile/tablet/desktop layout
-- Selected short Game of Thrones quotes
-- Original developer-themed lines inspired by the tone of the show
-- `resume.pdf` included
+V6 uses one principle:
 
-### GitHub Pages
-Upload `index.html` and `resume.pdf` to the repository root, then enable:
-**Settings → Pages → Deploy from a branch → main → /root**
+**native browser scroll position is the master timeline.**
 
-The page uses CDN-hosted GSAP, Lucide icons and Google Fonts, so an internet connection is required for those enhancements.
+There is no wheel interception, no scroll lock and no stage-to-stage snapping.
 
-The design uses original CSS artwork rather than copied TV stills, character renders, logos, or fan-art assets.
+Scroll progress continuously drives:
+- camera translation and rotation
+- map perspective/depth
+- blood route progression
+- moving beacon
+- realm emergence
+- information crossfade
+- global progress indicator
+- hero parallax
 
+This makes the whole sequence behave like one continuous cinematic scene.
 
-## Visuals
-`westeros-hero.png` is an original generated fantasy artwork created for this portfolio. It is used as the cinematic hero background; no HBO screenshot or character still is bundled.
+## Design direction
+Original fantasy/medieval mechanical-map homage. No proprietary TV footage, music, logos or copied title assets are required.
 
-
-## Scroll Intro
-The landing page now uses a long, scroll-driven mechanical-map sequence: an astrolabe/sun, rotating mechanisms, a fantasy realm map, cities that rise from the map, flowing red liquid, credits, and a final developer title reveal. It is an original implementation inspired by the visual grammar of prestige fantasy title sequences, not a reproduction of HBO's actual opening animation or music.
+## Deployment
+Upload `index.html`, `westeros-hero.png`, and `resume.pdf` to a GitHub repository. Enable GitHub Pages from the repository's Pages settings.
 
 
-### Interaction model
-The intro is intentionally scroll-driven: the viewport is a sticky camera, while each full-screen scroll panel activates the next realm. The red route is an SVG "blood river" that progressively reveals from the Wall through Winterfell, the Citadel, Dragonstone, the Iron Stack, and finally the title reveal. `scroll-snap-type` keeps the transitions feeling like deliberate title-sequence cuts rather than a conventional webpage.
+## V8 motion philosophy
+The map is now intentionally restrained. Scroll movement is primarily communicated by the red blood route:
+the route progressively draws, a luminous blood marker travels along the exact SVG path, and a soft focus field follows it.
+The terrain/camera moves only slightly, preserving geographic continuity and making the blood journey the dominant visual cue.
 
 
-## Cinematic Realm V2
-The intro is a scroll-controlled, original fantasy-map homage: astrolabe/sun, concave map, clockwork gears, structures rising from the map, a single continuous blood route, a moving blood bead, camera zoom/tilt transitions, and information-rich realm cards. Desktop wheel, keyboard and touch each advance one realm at a time. The eight realms cover education, Java/Spring backend, broader skills, projects, achievements and contact. No HBO footage, title animation or original theme music is bundled.
+## V9 map treatment
+The map is larger and more tactile, with layered relief, mountain ridges, forests, rivers, parchment-like shading and stronger depth.
+The active blood position now creates a localized red atmospheric spill over the map. The current realm glows and pulses as the blood reaches it, while the route itself remains the dominant motion cue.
+
+
+## V10 — Living Map Architecture
+The map is now a fixed geographic world. Scroll progress is the master timeline:
+one SVG blood path controls route reveal, the traveling blood marker, localized red atmospheric spill,
+and landmark state. Seven original fantasy castles are anchored directly to the map coordinates.
+Each landmark moves through dormant → approaching → active → passed states, with the active castle
+lighting its windows and receiving a red blood glow. The map/camera no longer translates between realms,
+so the blood journey stays geographically locked to the world.
+
+
+## V11 chapter navigation
+Each chapter can now be advanced with a single click using the fixed NEXT CHAPTER control.
+Navigation uses native smooth scrolling with a restrained cinematic curtain/title transition, chapter progress dots, keyboard support, and clickable realm landmarks.
