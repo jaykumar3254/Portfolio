@@ -1,53 +1,24 @@
-# Jaykumar Pardeshi — Legendary Portfolio V6
+# Jaykumar Pardeshi — Bloodbound Chronicle V23
 
-## Why this is a rebuild
-The previous versions experimented with wheel locking, discrete realm states, horizontal camera stages and multiple animation controllers. That produced visible jumps and competing motion.
+A GitHub Pages-ready cinematic developer portfolio rebuilt around a real WebGL/Three.js 3D realm map.
 
-V6 uses one principle:
+## V23 architecture
 
-**native browser scroll position is the master timeline.**
+- Three.js/WebGL scene with perspective camera, lighting, shadows and fog
+- 3D realm platforms and stylized castles
+- 3D blood tube following a Catmull-Rom route
+- animated blood head and trailing droplets
+- camera travels through the 3D map as the user scrolls
+- fire particles and ice crystals for restrained elemental atmosphere
+- chapter HUD stays readable over the scene
+- responsive mobile fallback
+- reduced-motion compatible CSS UI
+- no build step required; Three.js is loaded from jsDelivr CDN
 
-There is no wheel interception, no scroll lock and no stage-to-stage snapping.
+## GitHub Pages
 
-Scroll progress continuously drives:
-- camera translation and rotation
-- map perspective/depth
-- blood route progression
-- moving beacon
-- realm emergence
-- information crossfade
-- global progress indicator
-- hero parallax
+Put `index.html` and `assets/` at repository root, then enable GitHub Pages from the `main` branch.
 
-This makes the whole sequence behave like one continuous cinematic scene.
+## Note
 
-## Design direction
-Original fantasy/medieval mechanical-map homage. No proprietary TV footage, music, logos or copied title assets are required.
-
-## Deployment
-Upload `index.html`, `westeros-hero.png`, and `resume.pdf` to a GitHub repository. Enable GitHub Pages from the repository's Pages settings.
-
-
-## V8 motion philosophy
-The map is now intentionally restrained. Scroll movement is primarily communicated by the red blood route:
-the route progressively draws, a luminous blood marker travels along the exact SVG path, and a soft focus field follows it.
-The terrain/camera moves only slightly, preserving geographic continuity and making the blood journey the dominant visual cue.
-
-
-## V9 map treatment
-The map is larger and more tactile, with layered relief, mountain ridges, forests, rivers, parchment-like shading and stronger depth.
-The active blood position now creates a localized red atmospheric spill over the map. The current realm glows and pulses as the blood reaches it, while the route itself remains the dominant motion cue.
-
-
-## V10 — Living Map Architecture
-The map is now a fixed geographic world. Scroll progress is the master timeline:
-one SVG blood path controls route reveal, the traveling blood marker, localized red atmospheric spill,
-and landmark state. Seven original fantasy castles are anchored directly to the map coordinates.
-Each landmark moves through dormant → approaching → active → passed states, with the active castle
-lighting its windows and receiving a red blood glow. The map/camera no longer translates between realms,
-so the blood journey stays geographically locked to the world.
-
-
-## V11 chapter navigation
-Each chapter can now be advanced with a single click using the fixed NEXT CHAPTER control.
-Navigation uses native smooth scrolling with a restrained cinematic curtain/title transition, chapter progress dots, keyboard support, and clickable realm landmarks.
+The portfolio uses an original dark-fantasy visual language inspired by medieval/fantasy map aesthetics rather than reproducing copyrighted Game of Thrones assets.
