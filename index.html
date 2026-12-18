@@ -1,385 +1,819 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070706">
-<meta name="description" content="Jaykumar Pardeshi — cinematic 3D developer portfolio.">
-<title>Jaykumar Pardeshi — The Bloodbound Chronicle</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:auto;background:#050504}
-body{margin:0;background:#050504;color:#eee9df;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-#webgl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-#vignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 46%,transparent 28%,rgba(0,0,0,.34) 70%,rgba(0,0,0,.82) 100%)}
-nav{position:fixed;z-index:20;top:0;left:0;right:0;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:linear-gradient(180deg,rgba(3,3,3,.85),transparent);backdrop-filter:blur(5px)}
-.brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:13px;color:#d6c7a8}.brand span{color:#8e2018}
-.navlinks{display:flex;gap:24px;font-size:11px;letter-spacing:.12em;color:#aaa39a}.navlinks a:hover{color:#e7d4b1}
-.scroll{position:relative;z-index:5}
-.hero{height:100vh;min-height:720px;display:grid;place-items:center;text-align:center;padding:90px 20px 40px;pointer-events:none}
-.hero-inner{max-width:920px;text-shadow:0 10px 35px #000}
-.eyebrow{font-size:10px;letter-spacing:.36em;color:#b9935b;margin-bottom:20px}
-h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.08em;font-size:clamp(48px,10vw,128px);line-height:.86;margin:0}
-h1 span{display:block}.blood{color:#a52820}.muted{color:#cfc4b1}
-.hero p{max-width:650px;margin:28px auto 0;color:#aaa39a;line-height:1.8;font-size:14px}
-.scrollhint{margin-top:38px;font-size:10px;letter-spacing:.3em;color:#887c6b;animation:pulse 2.3s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
-#journey{height:720vh;position:relative}
-.sticky{position:sticky;top:0;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;padding:90px 5vw 45px}
-.hud{position:absolute;left:5vw;top:14vh;width:min(390px,42vw);z-index:10}
-.kicker{font-size:10px;letter-spacing:.26em;color:#b9935b;margin-bottom:8px}
-#chapter{font-family:Georgia,serif;font-size:clamp(34px,5vw,70px);line-height:.9;margin:0 0 13px;text-shadow:0 10px 35px #000}
-#desc{font-size:13px;color:#aaa39a;line-height:1.65;max-width:360px}
-.progress{width:260px;max-width:100%;height:2px;background:rgba(255,255,255,.1);margin:20px 0 10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#59100d,#e14a35);box-shadow:0 0 15px #9f241a}
-.counter{font-size:10px;letter-spacing:.22em;color:#7f786e}
-.info{position:absolute;right:5vw;bottom:12vh;width:min(360px,36vw);padding:18px;border:1px solid rgba(169,139,92,.24);background:linear-gradient(145deg,rgba(10,9,8,.8),rgba(20,15,12,.62));backdrop-filter:blur(10px);box-shadow:0 25px 70px rgba(0,0,0,.35)}
-.info .title{font-family:Georgia,serif;font-size:21px;margin-bottom:8px}.info p{font-size:12px;color:#9e988e;line-height:1.6;margin:0 0 12px}
-.fact{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);font-size:10px}.fact b{color:#70695f;letter-spacing:.13em}.fact span{text-align:right;color:#d5c9b5}
-.legend{position:absolute;right:5vw;top:13vh;font-size:9px;letter-spacing:.18em;color:#777066;text-align:right}.legend div{margin:6px 0}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}.red{background:#c43b2e;box-shadow:0 0 9px #a6251b}.blue{background:#71b9e3;box-shadow:0 0 9px #418bb3}.gold{background:#c6a46b;box-shadow:0 0 7px #8e6a34}
-.realm-label{position:absolute;z-index:9;pointer-events:none;transform:translate(-50%,-50%);font-family:Georgia,serif;font-size:12px;letter-spacing:.14em;color:#d7c6a8;text-shadow:0 3px 12px #000;opacity:.65;transition:opacity .3s,transform .3s}
-.realm-label.active{opacity:1;transform:translate(-50%,-50%) scale(1.12);color:#fff0cf}
-.map-title{position:absolute;top:8.5vh;left:50%;transform:translateX(-50%);font-family:Georgia,serif;letter-spacing:.28em;font-size:10px;color:#827767;z-index:10}
-.chapter-nav{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);z-index:12;display:flex;gap:7px}
-.chapter-nav button{border:1px solid rgba(180,145,95,.25);background:rgba(5,5,4,.55);color:#8e8679;width:28px;height:28px;border-radius:50%;font-size:9px;cursor:pointer}.chapter-nav button.active{color:#f1d7ad;border-color:#b98245;box-shadow:0 0 18px rgba(177,77,42,.28)}
-.sections{position:relative;z-index:6;background:linear-gradient(180deg,transparent,#080706 10%,#0a0908 100%);padding:12vh 7vw 20vh}
-.section{max-width:1100px;margin:0 auto;padding:80px 0}.section h2{font-family:Georgia,serif;font-size:clamp(38px,6vw,74px);font-weight:400;margin:0 0 18px}.section p{color:#aaa39a;line-height:1.8;max-width:720px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}.card{padding:25px;border:1px solid rgba(169,139,92,.17);background:rgba(255,255,255,.025);transition:.35s}.card:hover{transform:translateY(-5px);border-color:rgba(169,139,92,.42);box-shadow:0 22px 50px rgba(0,0,0,.28)}.card h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:8px 0}.card p{font-size:12px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tag{padding:6px 8px;border:1px solid rgba(255,255,255,.08);font-size:9px;color:#8f887d;letter-spacing:.08em}
-.cta{display:inline-block;margin-top:22px;padding:12px 17px;border:1px solid rgba(185,147,91,.42);font-size:10px;letter-spacing:.16em;color:#d7c09a}.cta:hover{background:#a12820;color:white}
-footer{position:relative;z-index:7;text-align:center;padding:40px;color:#655f56;font-size:9px;letter-spacing:.2em;border-top:1px solid rgba(255,255,255,.05)}
-@media(max-width:850px){.navlinks{display:none}.hud{left:6vw;top:13vh;width:88vw}.info{left:6vw;right:auto;bottom:9vh;width:88vw;padding:14px}.legend{display:none}.map-title{top:9vh}.cards{grid-template-columns:1fr}.hero{min-height:650px}#journey{height:680vh}}
-@media(prefers-reduced-motion:reduce){.scrollhint{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaykumar Pardeshi — Java Full-Stack Developer</title>
+  <meta name="description" content="Editorial portfolio of Jaykumar Pardeshi — Java Full-Stack Developer, Software Engineer, and Computer Science Engineering student.">
+
+  <!-- Google Fonts: Instrument Serif (Editorial Display w/ Italics) & Inter (Clean Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stone: '#C8C9BF',
+            stoneDark: '#BBBCAF',
+            ink: '#22231C',
+            inkMuted: '#3A3C31',
+            cream: '#FFF4E6',
+            coral: '#F0382E',
+            marigold: '#FFA600',
+            rule: 'rgba(34, 35, 28, 0.38)'
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --stone: #C8C9BF;
+      --ink: #22231C;
+      --rule: rgba(34, 35, 28, 0.38);
+    }
+
+    html, body {
+      background-color: var(--stone);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle editorial paper grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Hairline editorial rules */
+    .rule-b { border-bottom: 1px solid var(--rule); }
+    .rule-t { border-top: 1px solid var(--rule); }
+
+    /* Signature rounded bottom-right block cards */
+    .index-block {
+      border-radius: 0 0 22px 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .index-block:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(34, 35, 28, 0.14);
+    }
+
+    /* Kinetic Editorial Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: #22231C;
+      color: #FFF4E6;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      padding: 0.85rem 0;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Subtle rotating editorial stamp */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 86px;
+      height: 86px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(34, 35, 28, 0.45);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.3;
+      animation: slowSpin 28s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Reading progress bar */
+    #progressBar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--ink);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal entrance */
+    #projectModal > div {
+      transform: translateY(14px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    #projectModal.is-open > div {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="webgl"></canvas><div id="grain"></div><div id="vignette"></div>
-
-<nav>
-  <a class="brand" href="#home">JAYKUMAR <span>PARDESHI</span></a>
-  <div class="navlinks"><a href="#journey">JOURNEY</a><a href="#projects">PROJECTS</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a></div>
-</nav>
-
-<main class="scroll">
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow">A DEVELOPER'S CHRONICLE</div>
-    <h1><span class="muted">JAYKUMAR</span><span class="blood">PARDESHI</span></h1>
-    <p>Computer Engineering graduate building Java, full-stack and mobile software through real projects, problem solving and relentless iteration.</p>
-    <div class="scrollhint">DESCEND INTO THE CHRONICLE · SCROLL</div>
-  </div>
-</section>
-
-<section id="journey">
-  <div class="sticky">
-    <div class="map-title">THE REALMS OF THE ENGINEER</div>
-    <div class="hud">
-      <div class="kicker" id="chapterKicker">CHAPTER I</div>
-      <h2 id="chapter">THE WALL</h2>
-      <p id="desc">Foundation — education, discipline and the first engineering milestones.</p>
-      <div class="progress"><i id="progress"></i></div>
-      <div class="counter" id="counter">01 / 07</div>
+  <div id="progressBar"></div>
+  <!-- MASTHEAD (Centered Editorial Display Name) -->
+  <header id="top" class="w-full px-5 sm:px-8 lg:px-10 pt-5 sm:pt-7">
+    <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-3 pb-4 sm:pb-5 rule-b">
+      <div class="hidden md:flex md:col-span-2 flex-col gap-1 text-[10px] font-medium uppercase tracking-[0.14em] text-inkMuted pb-2">
+        <span>Folio N&deg; 01</span>
+        <span>Edition 2026</span>
+      </div>
+      <a href="#top" class="md:col-span-8 text-center font-serif text-[clamp(3.2rem,8.4vw,7.8rem)] leading-[0.86] tracking-[-0.025em] text-ink block">
+        J<em>a</em>ykum<em>a</em>r &nbsp;P<em>a</em>rdesh<em>i</em>
+      </a>
+      <div class="hidden md:flex md:col-span-2 flex-col items-end gap-1 text-[10px] font-medium uppercase tracking-[0.14em] text-inkMuted pb-2">
+        <span>Jalna &middot; India</span>
+        <span>B.Tech CSE</span>
+      </div>
     </div>
-    <div class="legend"><div><i class="dot red"></i>BLOOD · JOURNEY</div><div><i class="dot gold"></i>REALM · CHAPTER</div><div><i class="dot blue"></i>ICE · NORTH</div></div>
-    <div id="labels"></div>
-    <div class="info">
-      <div class="kicker" id="infoKicker">FIELD NOTES</div>
-      <div class="title" id="infoTitle">Foundation & Education</div>
-      <p id="infoDesc">Where the engineering journey began.</p>
-      <div id="facts"></div>
+
+    <!-- Micro Metadata Bar -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 py-3 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.09em] text-inkMuted">
+      <div>JAVA FULL-STACK DEVELOPER</div>
+      <div class="md:text-center">AVAILABLE FOR 2026–27 ROLES</div>
+      <div class="hidden md:block md:text-center">
+        <button id="copyEmailTop" type="button" class="hover:text-ink underline underline-offset-4 decoration-ink/30 transition-colors">
+          EMAIL
+        </button>
+      </div>
+      <div class="text-right tabular-nums" id="liveClock">JALNA, IN &nbsp;—</div>
     </div>
-    <div class="chapter-nav" id="chapterNav"></div>
-  </div>
-</section>
+  </header>
 
-<section class="sections" id="projects">
-  <div class="section">
-    <div class="eyebrow">THE WORK</div><h2>Forged Projects</h2>
-    <p>A few systems that show how I approach real problems: understand the workflow, build the core, test the edges, then polish the experience.</p>
-    <div class="cards">
-      <article class="card"><div class="eyebrow">01 · RECOMMENDATION</div><h3>Personalized Re-Location System</h3><p>Analyzes Google Takeout timeline data and preferences to suggest rental locations and score amenity matches.</p><div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">MongoDB</span><span class="tag">Google Places API</span></div><a class="cta" href="https://github.com/jaykumar3254/PRLSs" target="_blank">VIEW REPOSITORY ↗</a></article>
-      <article class="card"><div class="eyebrow">02 · MOBILE PRODUCT</div><h3>Dairy Billing & Ledger</h3><p>Production-minded React Native frontend for customer records, products, billing and role-aware dashboards.</p><div class="tags"><span class="tag">React Native</span><span class="tag">Expo Router</span><span class="tag">TypeScript</span><span class="tag">Zustand</span><span class="tag">Zod</span></div></article>
-      <article class="card"><div class="eyebrow">03 · PROBLEM SOLVING</div><h3>Crowd Based Problem Solving</h3><p>A web platform built around reporting and solving community problems using a PHP/MySQL backend.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div></article>
-      <article class="card"><div class="eyebrow">04 · MOBILE</div><h3>Terapanth Professionals Forum</h3><p>An Android application with XML-based UI work, focused on practical mobile development and structured screens.</p><div class="tags"><span class="tag">Android</span><span class="tag">XML</span></div></article>
+  <main>
+    <!-- EDITORIAL HERO GRID -->
+    <section class="w-full px-5 sm:px-8 lg:px-10 pt-8 sm:pt-12 pb-16 sm:pb-24">
+      <!-- Row 1: Cream Block · Centered Role · Coral Block -->
+      <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-5 pb-3 sm:pb-4 rule-b">
+        <div class="md:col-span-3">
+          <a href="#about" class="index-block bg-cream text-ink h-28 sm:h-32 p-4 flex flex-col justify-between block">
+            <span class="text-[11px] font-medium uppercase tracking-[0.12em]">Profile</span>
+            <div class="flex items-end justify-between text-xs font-medium">
+              <span>About</span>
+              <span class="tabular-nums opacity-70">01</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="md:col-span-6 text-center py-2 md:py-0">
+          <span class="font-sans font-normal text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.9] tracking-[-0.04em] text-ink">
+            Java &amp; React
+          </span>
+        </div>
+
+        <div class="md:col-span-3">
+          <a href="#projects" class="index-block bg-coral text-cream h-28 sm:h-32 p-4 flex flex-col justify-between block">
+            <span class="text-[11px] font-medium uppercase tracking-[0.12em]">Work</span>
+            <div class="flex items-end justify-between text-xs font-medium">
+              <span>Projects</span>
+              <span class="tabular-nums opacity-85">02</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Row 2: Full-Stack · Developer -->
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-3 sm:py-4 rule-b">
+        <span class="font-sans font-normal text-[clamp(2.8rem,7.2vw,6.6rem)] leading-[0.92] tracking-[-0.04em] text-ink">
+          Full-Stack
+        </span>
+        <span class="font-sans font-normal text-[clamp(2.8rem,7.2vw,6.6rem)] leading-[0.92] tracking-[-0.04em] text-ink sm:text-right">
+          Developer
+        </span>
+      </div>
+
+      <!-- Row 3: Based · Marigold Contact Block · in India -->
+      <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-5 py-3 sm:py-4 rule-b">
+        <div class="md:col-span-4">
+          <span class="font-sans font-normal text-[clamp(2.8rem,7.2vw,6.6rem)] leading-[0.92] tracking-[-0.04em] text-ink">
+            Based
+          </span>
+        </div>
+
+        <div class="md:col-span-3 md:mb-1.5">
+          <a href="#contact" class="index-block bg-marigold text-ink h-24 sm:h-28 p-4 flex flex-col justify-between block">
+            <span class="text-[11px] font-medium uppercase tracking-[0.12em]">Inquiries</span>
+            <div class="flex items-end justify-between text-xs font-medium">
+              <span>Contact</span>
+              <span class="tabular-nums opacity-75">03</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="md:col-span-5 md:text-right">
+          <span class="font-sans font-normal text-[clamp(2.8rem,7.2vw,6.6rem)] leading-[0.92] tracking-[-0.04em] text-ink">
+            in India
+          </span>
+        </div>
+      </div>
+
+      <!-- Compact Action Bar beneath Hero -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.12em]">
+        <p class="text-inkMuted max-w-xl normal-case tracking-normal text-[15px] leading-relaxed">
+          Computer Science Engineering student crafting layered Java, Spring Boot, React.js, REST API, and mobile applications.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="assets/Jaykumar_Pardeshi_Resume.pdf" target="_blank" rel="noopener"
+             class="px-5 py-2.5 bg-ink text-cream hover:bg-coral transition-colors">
+            Resume PDF &nearr;
+          </a>
+          <button id="copyEmailBtn" type="button"
+                  class="px-5 py-2.5 border border-ink/50 text-ink hover:bg-cream transition-colors">
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC EDITORIAL MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track font-sans text-xs font-medium uppercase tracking-[0.22em]">
+        <span>Java</span><span>&bull;</span>
+        <span>Spring Boot</span><span>&bull;</span>
+        <span>React.js</span><span>&bull;</span>
+        <span>REST APIs</span><span>&bull;</span>
+        <span>MySQL</span><span>&bull;</span>
+        <span>MongoDB</span><span>&bull;</span>
+        <span>React Native</span><span>&bull;</span>
+        <span>Android</span><span>&bull;</span>
+        <span>Java</span><span>&bull;</span>
+        <span>Spring Boot</span><span>&bull;</span>
+        <span>React.js</span><span>&bull;</span>
+        <span>REST APIs</span><span>&bull;</span>
+        <span>MySQL</span><span>&bull;</span>
+        <span>MongoDB</span><span>&bull;</span>
+        <span>React Native</span><span>&bull;</span>
+        <span>Android</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <!-- 01 · ABOUT & METRICS -->
+    <section id="about" class="w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 rule-t reveal">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 flex flex-col items-start gap-6">
+          <div>
+            <div class="inline-block px-3 py-1 bg-cream text-ink text-[11px] font-semibold uppercase tracking-[0.16em] mb-4">01 · About</div>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-[0.96] text-ink">
+              Executive <em>Summary</em>
+            </h2>
+          </div>
+          <div class="stamp text-inkMuted hidden sm:inline-flex">
+            Folio<br>2026<br>CSE
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6 text-[15px] sm:text-base leading-relaxed text-inkMuted">
+          <p class="text-lg sm:text-xl font-serif text-ink leading-snug">
+            &ldquo;Building dependable, layered software&mdash;from clean Java &amp; Spring Boot APIs to responsive React interfaces and mobile ledgers.&rdquo;
+          </p>
+          <p>
+            Computer Science Engineering student with hands-on experience developing web and Android applications using <strong class="text-ink font-medium">Java, JavaScript, React.js, REST APIs, Django, PHP, MySQL, and MongoDB</strong>. Strong foundation in object-oriented programming, SQL, Git, API integration, and full-stack development.
+          </p>
+          <p>
+            Currently deepening backend expertise with <strong class="text-ink font-medium">Spring Boot, REST API design, JPA/Hibernate, Spring Security, JWT authentication, and system design</strong>. Seeking Java Full-Stack Developer, Java Developer, Software Engineer, SDE, and IT internship opportunities.
+          </p>
+
+          <!-- Animated Editorial Metrics Strip -->
+          <div id="metricsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 rule-t">
+            <div>
+              <div class="font-serif text-4xl text-ink count-up" data-target="85.80" data-decimals="2" data-suffix="%">0%</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-inkMuted mt-1">Diploma Score</div>
+            </div>
+            <div>
+              <div class="font-serif text-4xl text-ink count-up" data-target="5" data-decimals="0" data-suffix="+">0</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-inkMuted mt-1">Key Projects</div>
+            </div>
+            <div>
+              <div class="font-serif text-4xl text-coral count-up" data-target="3" data-decimals="0" data-suffix="&times;">0</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-inkMuted mt-1">Podium Finishes</div>
+            </div>
+            <div>
+              <div class="font-serif text-4xl text-ink count-up" data-target="4" data-decimals="0" data-suffix="">0</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-inkMuted mt-1">Certifications</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · SELECTED PROJECTS -->
+    <section id="projects" class="w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 rule-t reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-block px-3 py-1 bg-coral text-cream text-[10px] font-medium uppercase tracking-[0.16em] mb-4">02 · Projects</div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[0.96] text-ink">
+            Selected <em>Case Studies</em>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          <button data-filter="all" class="filter-btn px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] bg-ink text-cream transition-colors">All</button>
+          <button data-filter="fullstack" class="filter-btn px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-ink/40 text-ink hover:bg-cream transition-colors">Full-Stack</button>
+          <button data-filter="mobile" class="filter-btn px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-ink/40 text-ink hover:bg-cream transition-colors">Mobile</button>
+          <button data-filter="web" class="filter-btn px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-ink/40 text-ink hover:bg-cream transition-colors">Web</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 rule-t reveal">
+      <div class="mb-10">
+        <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-inkMuted mb-3">Career History</p>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[0.96] text-ink">
+          <em>Experience</em>
+        </h2>
+      </div>
+
+      <div class="divide-y divide-[rgba(43,44,36,0.42)] rule-t rule-b">
+        <article class="py-8 grid md:grid-cols-12 gap-4 items-start">
+          <div class="md:col-span-3 text-[11px] uppercase tracking-[0.12em] text-inkMuted pt-1">
+            Jun 2025 – Present
+            <span class="block mt-1">Remote</span>
+          </div>
+          <div class="md:col-span-4">
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-tight">Project Contributor / Co-Founder</h3>
+            <p class="text-xs font-medium uppercase tracking-[0.1em] text-inkMuted mt-2">TechAmigo (Open Source)</p>
+          </div>
+          <ul class="md:col-span-5 list-disc list-inside space-y-2 text-sm text-inkMuted leading-relaxed">
+            <li>Contributed to front-end development using HTML, CSS, JavaScript, React.js, and Tailwind CSS across technical projects.</li>
+            <li>Implemented UI features and reusable interface components while coordinating with contributors on workflows.</li>
+            <li>Applied modern web development practices to support maintainable, responsive interfaces.</li>
+          </ul>
+        </article>
+
+        <article class="py-8 grid md:grid-cols-12 gap-4 items-start">
+          <div class="md:col-span-3 text-[11px] uppercase tracking-[0.12em] text-inkMuted pt-1">
+            Jun 2022 – Jul 2022
+            <span class="block mt-1">Jalna, India</span>
+          </div>
+          <div class="md:col-span-4">
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-tight">Software Designer</h3>
+            <p class="text-xs font-medium uppercase tracking-[0.1em] text-inkMuted mt-2">Saksham Computers</p>
+          </div>
+          <ul class="md:col-span-5 list-disc list-inside space-y-2 text-sm text-inkMuted leading-relaxed">
+            <li>Designed website and Android application interfaces with emphasis on navigation, usability, and modern UI patterns.</li>
+            <li>Applied SDLC and software-design practices while developing and refining application interfaces.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX -->
+    <section id="skills" class="w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 rule-t reveal">
+      <div class="mb-10">
+        <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-inkMuted mb-3">Capabilities</p>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-[0.96] text-ink">
+          Technical <em>Matrix</em>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="index-block bg-cream p-6 flex flex-col justify-between min-h-[150px]">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Languages</h3>
+          <p class="text-sm text-inkMuted leading-relaxed mt-6">Java, JavaScript, C++, C, Python</p>
+        </div>
+        <div class="index-block bg-stoneDark border border-ink/25 p-6 flex flex-col justify-between min-h-[150px]">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Core Computer Science</h3>
+          <p class="text-sm text-inkMuted leading-relaxed mt-6">OOP, Data Structures &amp; Algorithms, Collections, Exception Handling, Problem Solving, SDLC</p>
+        </div>
+        <div class="index-block bg-marigold p-6 flex flex-col justify-between min-h-[150px]">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Frontend Engineering</h3>
+          <p class="text-sm text-ink/85 leading-relaxed mt-6">React.js, HTML5, CSS3, Tailwind CSS, Bootstrap</p>
+        </div>
+        <div class="index-block bg-coral text-cream p-6 flex flex-col justify-between min-h-[150px]">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em]">Backend &amp; Architecture</h3>
+          <p class="text-sm text-cream/90 leading-relaxed mt-6">REST APIs, Spring Boot, Spring MVC, JPA/Hibernate, Spring Security, JWT, Django, Layered Architecture</p>
+        </div>
+        <div class="index-block bg-cream p-6 flex flex-col justify-between min-h-[150px]">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Databases</h3>
+          <p class="text-sm text-inkMuted leading-relaxed mt-6">MySQL, SQL, MongoDB</p>
+        </div>
+        <div class="index-block bg-ink text-cream p-6 flex flex-col justify-between min-h-[150px]">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em]">Tools &amp; Mobile</h3>
+          <p class="text-sm text-cream/85 leading-relaxed mt-6">Git, GitHub, NPM, Postman, GitHub Actions, Figma, Agile, Android (Java), XML, React Native</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION, ACHIEVEMENTS & CERTIFICATIONS -->
+    <section id="education" class="w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 rule-t reveal">
+      <div class="grid lg:grid-cols-3 gap-12">
+        <div>
+          <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-inkMuted mb-3">Academics</p>
+          <h2 class="font-serif text-3xl text-ink mb-6"><em>Education</em></h2>
+          <div class="space-y-6">
+            <div class="pb-5 rule-b">
+              <h3 class="font-serif text-xl text-ink">B.Tech — Computer Science &amp; Engineering</h3>
+              <p class="text-[11px] uppercase tracking-[0.1em] text-inkMuted mt-1">CSMSS CSCOE | DBATU &middot; 2024–2027</p>
+              <p class="text-sm text-ink mt-1 font-medium">6.9 CGPA (Present)</p>
+            </div>
+            <div class="pb-5 rule-b">
+              <h3 class="font-serif text-xl text-ink">Diploma — Computer Science &amp; Engineering</h3>
+              <p class="text-[11px] uppercase tracking-[0.1em] text-inkMuted mt-1">Government Polytechnic | MSBTE &middot; 2021–2024</p>
+              <p class="text-sm text-ink mt-1 font-medium">85.80%</p>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl text-ink">Primary Education</h3>
+              <p class="text-[11px] uppercase tracking-[0.1em] text-inkMuted mt-1">S B High School</p>
+              <p class="text-sm text-ink mt-1 font-medium">88.40%</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-inkMuted mb-3">Recognition</p>
+          <h2 class="font-serif text-3xl text-ink mb-6"><em>Achievements</em></h2>
+          <ul class="space-y-4 text-sm text-inkMuted">
+            <li class="pb-4 rule-b flex justify-between gap-4">
+              <span>Stellar Hackathon Supernova</span>
+              <strong class="text-ink font-medium whitespace-nowrap">3rd Place</strong>
+            </li>
+            <li class="pb-4 rule-b flex justify-between gap-4">
+              <span>TechnoSpark 3.0 AI Hackathon</span>
+              <strong class="text-ink font-medium whitespace-nowrap">3rd Place</strong>
+            </li>
+            <li class="pb-4 rule-b flex justify-between gap-4">
+              <span>Department Level Ideathon</span>
+              <strong class="text-ink font-medium whitespace-nowrap">1st Place</strong>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span>CodeBits 3.0 Hackathon</span>
+              <strong class="text-ink font-medium whitespace-nowrap">Participant</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-inkMuted mb-3">Credentials</p>
+          <h2 class="font-serif text-3xl text-ink mb-6"><em>Certifications</em></h2>
+          <ul class="space-y-4 text-sm text-inkMuted">
+            <li class="pb-4 rule-b">
+              <strong class="text-ink font-medium block">Java Core &amp; Advanced</strong>
+              <span class="text-[11px] uppercase tracking-[0.1em]">AICPTR Mumbai</span>
+            </li>
+            <li class="pb-4 rule-b">
+              <strong class="text-ink font-medium block">C++ Programming with OOPS</strong>
+              <span class="text-[11px] uppercase tracking-[0.1em]">AICPTR Mumbai</span>
+            </li>
+            <li class="pb-4 rule-b">
+              <strong class="text-ink font-medium block">Android Development – Java</strong>
+              <span class="text-[11px] uppercase tracking-[0.1em]">Grow More Academy</span>
+            </li>
+            <li>
+              <strong class="text-ink font-medium block">Modern React with Redux</strong>
+              <span class="text-[11px] uppercase tracking-[0.1em]">Udemy</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · CONTACT -->
+    <section id="contact" class="w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 rule-t reveal">
+      <div class="inline-block px-3 py-1 bg-marigold text-ink text-[10px] font-medium uppercase tracking-[0.16em] mb-4">03 · Contact</div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 rule-b">
+        <h2 class="font-serif text-[clamp(3rem,8vw,6.8rem)] leading-[0.88] tracking-[-0.02em] text-ink">
+          Let&rsquo;s <em>Connect</em>
+        </h2>
+        <p class="text-sm text-inkMuted max-w-sm leading-relaxed">
+          Open to entry-level Java Full-Stack Developer, Software Engineer, SDE, and IT internship opportunities.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3 text-[11px] font-medium uppercase tracking-[0.14em]">
+        <a href="mailto:pareshijaikumar@gmail.com"
+           class="px-6 py-3.5 bg-ink text-cream hover:bg-coral transition-colors">
+          pareshijaikumar@gmail.com
+        </a>
+        <a href="tel:+918600654299"
+           class="px-6 py-3.5 border border-ink/50 text-ink hover:bg-cream transition-colors">
+          +91 8600654299
+        </a>
+        <a href="https://github.com/jaykumar3254" target="_blank" rel="noopener"
+           class="px-6 py-3.5 border border-ink/50 text-ink hover:bg-cream transition-colors">
+          GitHub &nearr;
+        </a>
+        <a href="assets/Jaykumar_Pardeshi_Resume.pdf" target="_blank" rel="noopener"
+           class="px-6 py-3.5 bg-marigold text-ink hover:bg-ink hover:text-cream transition-colors">
+          Resume PDF &nearr;
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full px-5 sm:px-8 lg:px-10 py-6 rule-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-medium uppercase tracking-[0.14em] text-inkMuted">
+    <p>&copy; 2026 Jaykumar Pardeshi</p>
+    <a href="#top" class="hover:text-ink underline underline-offset-4 transition-colors">Back to Top &uarr;</a>
+    <p>Jalna, Maharashtra, India</p>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/70 backdrop-blur-sm">
+    <div class="index-block bg-cream text-ink border border-ink/30 max-w-xl w-full p-7 sm:p-9 shadow-2xl relative">
+      <button id="closeModal" aria-label="Close modal"
+              class="absolute top-5 right-5 w-8 h-8 border border-ink/30 flex items-center justify-center text-ink hover:bg-ink hover:text-cream transition-colors">
+        &times;
+      </button>
+      <p id="modalCategory" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-coral mb-2"></p>
+      <h3 id="modalTitle" class="font-serif text-3xl text-ink leading-tight mb-4 pr-8"></h3>
+      <p id="modalSummary" class="text-sm text-inkMuted leading-relaxed mb-5"></p>
+      <h4 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink mb-2">Key Highlights</h4>
+      <ul id="modalHighlights" class="list-disc list-inside space-y-2 text-sm text-inkMuted mb-6"></ul>
+      <div id="modalTags" class="flex flex-wrap gap-2 pt-4 rule-t"></div>
+      <div id="modalLinkWrap" class="mt-5"></div>
     </div>
   </div>
 
-  <div class="section" id="skills">
-    <div class="eyebrow">THE ARSENAL</div><h2>Skills</h2>
-    <p>Java · C++ · JavaScript · HTML/CSS · React · React Native · Expo · Tailwind · Bootstrap · SQL · MySQL · MongoDB · Git · GitHub · REST APIs · Figma · Canva.</p>
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-ink text-cream text-[11px] font-medium uppercase tracking-[0.14em] shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Email copied to clipboard
   </div>
 
-  <div class="section">
-    <div class="eyebrow">PROOF OF WORK</div><h2>Hackathon</h2>
-    <p>2nd runner-up at a hackathon held on 19–20 September. The experience reinforced rapid iteration, teamwork and shipping a working solution under a deadline.</p>
-  </div>
+  <script>
+    // Live Jalna, IST Clock
+    const liveClock = document.getElementById('liveClock');
+    function updateClock() {
+      try {
+        const now = new Date();
+        const t = now.toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        }).toUpperCase();
+        liveClock.textContent = `JALNA, IN ${t}`;
+      } catch (e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
-  <div class="section" id="contact">
-    <div class="eyebrow">THE NEXT CHAPTER</div><h2>Open to Opportunities</h2>
-    <p>Targeting entry-level Java full-stack, software engineering and IT roles, with Spring Boot, DSA, REST APIs and production-minded project work as the next milestones.</p>
-    <a class="cta" href="assets/Jaykumar_Pardeshi_Resume.pdf" target="_blank">VIEW RESUME ↗</a>
-  </div>
-</section>
-</main>
-<footer>JAYKUMAR PARDESHI · THE BLOODBOUND CHRONICLE · THREE.JS + WEBGL</footer>
+    // Projects Data
+    const projectsData = [
+      {
+        id: 'dairy',
+        category: 'fullstack',
+        label: 'Full-Stack & Mobile',
+        accent: 'bg-cream text-ink',
+        title: 'Dairy Billing & Customer Ledger Management System',
+        shortDesc: 'Production-oriented billing and customer-ledger system pairing a React Native client with a Java Spring Boot backend.',
+        summary: 'Built around layered architecture to handle customer records, product catalogs, daily billing, and role-based ledger workflows reliably.',
+        highlights: [
+          'RESTful APIs in Java Spring Boot backed by MySQL with JPA/Hibernate persistence.',
+          'Authentication & role-based access using Spring Security and JWT tokens.',
+          'Cross-platform React Native client designed for daily merchant speed and clarity.'
+        ],
+        tags: ['React Native', 'Java', 'Spring Boot', 'MySQL', 'JWT', 'JPA/Hibernate'],
+        repo: ''
+      },
+      {
+        id: 'prls',
+        category: 'fullstack',
+        label: 'Recommendation System',
+        accent: 'bg-coral text-white',
+        title: 'Personalized Re-Location Suggestion System',
+        shortDesc: 'Suggests rental locations based on budget, lifestyle, connectivity, and nearby amenities using Django and Google APIs.',
+        summary: 'Full-stack recommendation engine scoring candidate areas against user preferences and real-world proximity signals.',
+        highlights: [
+          'Responsive React.js frontend with reusable, filterable UI components.',
+          'Django REST services integrating external Google APIs for location insights.',
+          'MongoDB persistence for user preferences and recommendation workflows.'
+        ],
+        tags: ['React.js', 'Django', 'REST APIs', 'Google APIs', 'MongoDB'],
+        repo: 'https://github.com/jaykumar3254/PRLSs'
+      },
+      {
+        id: 'crowd',
+        category: 'web',
+        label: 'Web Platform',
+        accent: 'bg-marigold text-ink',
+        title: 'Crowd Based Problem Solving Platform',
+        shortDesc: 'Crowdsourced web platform where users report community problems and collaborate on practical solutions.',
+        summary: 'End-to-end PHP/MySQL platform supporting structured submissions, dynamic rendering, and community-driven threads.',
+        highlights: [
+          'Interactive submission and solution-posting workflows built with HTML, CSS, and JavaScript.',
+          'Relational database schema managed in MySQL via PHP backend handlers.',
+          'Responsive layout styled with Bootstrap for desktop and mobile clarity.'
+        ],
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'Bootstrap'],
+        repo: ''
+      },
+      {
+        id: 'tpf',
+        category: 'mobile',
+        label: 'Android Application',
+        accent: 'bg-stoneDark text-ink border border-ink/25',
+        title: 'Terapanth Professionals Forum',
+        shortDesc: 'Structured Android application focused on practical usability, clear navigation flows, and clean XML UI layouts.',
+        summary: 'Native Android mobile application engineered in Java with consistent screen hierarchy and maintainable XML resources.',
+        highlights: [
+          'Clean activity and layout architecture following Android Java conventions.',
+          'Intuitive navigation patterns tailored for everyday community directory access.'
+        ],
+        tags: ['Android (Java)', 'XML', 'Mobile UI'],
+        repo: ''
+      },
+      {
+        id: 'elysium',
+        category: 'web',
+        label: 'Web Project · Open Source',
+        accent: 'bg-ink text-cream',
+        title: 'Elysium',
+        shortDesc: 'Project available on GitHub — share your README summary and tech stack to customize this description.',
+        summary: 'Open-source repository hosted on GitHub under jaykumar3254/Elysium.',
+        highlights: [
+          'Public repository linked directly to GitHub for source inspection.'
+        ],
+        tags: ['GitHub', 'Open Source'],
+        repo: 'https://github.com/jaykumar3254/Elysium'
+      }
+    ];
 
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160/build/three.module.js";
+    const grid = document.getElementById('projectsGrid');
+    const renderProjects = (filter = 'all') => {
+      const items = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+      grid.innerHTML = items.map(p => `
+        <article class="index-block ${p.accent} p-7 sm:p-8 flex flex-col justify-between min-h-[280px]">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] opacity-75 mb-3">${p.label}</p>
+            <h3 class="font-serif text-3xl leading-[1.05] mb-3">${p.title}</h3>
+            <p class="text-sm opacity-85 leading-relaxed mb-6">${p.shortDesc}</p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 pb-4 border-b border-current/20 text-[11px]">
+              ${p.tags.map(t => `<span class="px-2 py-0.5 border border-current/25">${t}</span>`).join('')}
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.14em]">
+              <button data-open-modal="${p.id}" class="underline underline-offset-4 hover:opacity-75 transition-opacity">
+                View Details &rarr;
+              </button>
+              ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener" class="hover:opacity-75 transition-opacity">GitHub &nearr;</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
 
-const chapters = [{"name": "THE WALL", "kicker": "CHAPTER I", "desc": "Foundation — education, discipline and the first engineering milestones.", "facts": [["EDUCATION", "Diploma · Computer Engineering"], ["RESULT", "85.09%"], ["SCHOOL", "88.40% · 10th"], ["PERIOD", "2021 — 2024"]], "tech": "Computer Engineering · Java · DSA"}, {"name": "WINTERFELL", "kicker": "CHAPTER II", "desc": "Java, OOP and DSA — building disciplined engineering habits.", "facts": [["LANGUAGE", "Java"], ["CORE", "OOP · Collections"], ["DSA", "Arrays · Strings · Two Pointers"], ["FOCUS", "Problem Solving"]], "tech": "Java · OOP · Collections · DSA"}, {"name": "THE CITADEL", "kicker": "CHAPTER III", "desc": "React, databases and modern tooling — the wider engineering arsenal.", "facts": [["FRONTEND", "React · Vite · JS"], ["STYLE", "Tailwind · Bootstrap"], ["DATA", "MySQL · MongoDB"], ["WORKFLOW", "Git · GitHub · APIs"]], "tech": "React · Vite · Tailwind · SQL · MongoDB"}, {"name": "DRAGONSTONE", "kicker": "CHAPTER IV", "desc": "PRLS — location data, APIs and recommendation scoring.", "facts": [["INPUT", "Google Takeout JSON"], ["BACKEND", "MongoDB Atlas"], ["API", "Google Places"], ["UI", "React · Vite · Tailwind"]], "tech": "React · MongoDB · Google Places API"}, {"name": "IRON STACK", "kicker": "CHAPTER V", "desc": "Dairy Billing — a production-minded mobile application.", "facts": [["MOBILE", "React Native"], ["PLATFORM", "Expo Router"], ["STATE", "Zustand"], ["VALIDATION", "Zod · React Hook Form"]], "tech": "React Native · Expo · TypeScript · Zustand"}, {"name": "THE HALL", "kicker": "CHAPTER VI", "desc": "Hackathons, practical projects and continuous learning.", "facts": [["ACHIEVEMENT", "2nd Runner-up"], ["EVENT", "Hackathon · 19–20 Sept"], ["PRACTICE", "Projects · APIs · Debugging"], ["DIRECTION", "Software Engineering"]], "tech": "Projects · Git · APIs · Debugging"}, {"name": "THE THRONE", "kicker": "FINAL CHAPTER", "desc": "The destination — Java full-stack engineering. The story continues.", "facts": [["TARGET", "Java Full-Stack"], ["BACKEND", "Spring Boot"], ["NEXT", "DSA · REST · SQL"], ["STATUS", "Open to Opportunities"]], "tech": "Spring Boot · REST · SQL · DSA"}];
+      grid.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-modal')));
+      });
+    };
 
-const canvas = document.getElementById("webgl");
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+    // Modal handlers
+    const modal = document.getElementById('projectModal');
+    const openModal = (id) => {
+      const p = projectsData.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalCategory').textContent = p.label;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalSummary').textContent = p.summary;
+      document.getElementById('modalHighlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 border border-ink/25 text-xs text-ink">${t}</span>`).join('');
+      document.getElementById('modalLinkWrap').innerHTML = p.repo
+        ? `<a href="${p.repo}" target="_blank" rel="noopener" class="inline-block px-5 py-2.5 bg-ink text-cream text-[11px] font-medium uppercase tracking-[0.14em] hover:bg-coral transition-colors">Open Repository &nearr;</a>`
+        : '';
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => modal.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+    };
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 220);
+    };
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050504);
-scene.fog = new THREE.FogExp2(0x050504,0.014);
+    // Filter handlers
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] border border-ink/40 text-ink hover:bg-cream transition-colors';
+        });
+        btn.className = 'filter-btn px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] bg-ink text-cream transition-colors';
+        renderProjects(btn.getAttribute('data-filter'));
+      });
+    });
 
-const camera = new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,250);
-camera.position.set(0,18,30);
+    renderProjects('all');
 
-const ambient = new THREE.HemisphereLight(0x9bb7d1,0x170b07,1.25);
-scene.add(ambient);
-const moon = new THREE.DirectionalLight(0xa9c8ff,3.0);
-moon.position.set(-15,30,8); moon.castShadow=true; scene.add(moon);
-const fireLight = new THREE.PointLight(0xd72d16,12,34,2);
-fireLight.position.set(5,7,4); scene.add(fireLight);
+    // Copy email helper
+    const toast = document.getElementById('toast');
+    const copyEmail = () => {
+      const temp = document.createElement('textarea');
+      temp.value = 'pareshijaikumar@gmail.com';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    };
+    document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('copyEmailTop').addEventListener('click', copyEmail);
 
-const world = new THREE.Group();
-scene.add(world);
+    // Reading progress bar
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      if (!progressBar) return;
+      const scrolled = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = max > 0 ? `${(scrolled / max) * 100}%` : '0%';
+    }, { passive: true });
 
-// Dark floating parchment/obsidian map plate.
-const plate = new THREE.Mesh(
-  new THREE.BoxGeometry(31,0.75,19,1,1,1),
-  new THREE.MeshStandardMaterial({color:0x17130f,roughness:.9,metalness:.12})
-);
-plate.position.y=-1.0; plate.receiveShadow=true; world.add(plate);
+    // Scroll-reveal observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-const edge = new THREE.Mesh(
-  new THREE.BoxGeometry(31.5,.18,19.5),
-  new THREE.MeshStandardMaterial({color:0x624a2c,roughness:.72,metalness:.25})
-);
-edge.position.y=-.52; world.add(edge);
-
-// Realm coordinates, intentionally separated to create a readable 3D route.
-const stops = [
-  new THREE.Vector3(-11,1.0,-5.8),
-  new THREE.Vector3(-6.4,1.25,-2.7),
-  new THREE.Vector3(-1.5,1.15,-4.2),
-  new THREE.Vector3(3.5,1.0,-1.3),
-  new THREE.Vector3(9.1,1.4,-4.0),
-  new THREE.Vector3(7.0,1.1,1.8),
-  new THREE.Vector3(11.0,1.3,5.2)
-];
-
-// Terrain/island geometry.
-function realm(pos, index){
-  const r = 2.0 + (index%3)*.35;
-  const geo = new THREE.CylinderGeometry(r,r*.82,.75,9,1,false);
-  const mat = new THREE.MeshStandardMaterial({
-    color:index<=1?0x26353a:(index>=4?0x34201a:0x29231c),
-    roughness:.88, metalness:.1
-  });
-  const m = new THREE.Mesh(geo,mat);
-  m.position.copy(pos); m.castShadow=true; m.receiveShadow=true;
-  world.add(m);
-
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(r*.86,.055,7,32),
-    new THREE.MeshStandardMaterial({color:index<=1?0x5d91a8:0x8a5d36,emissive:index<=1?0x12384b:0x351108,emissiveIntensity:.7})
-  );
-  ring.rotation.x=Math.PI/2; ring.position.set(pos.x,pos.y+.43,pos.z); world.add(ring);
-}
-stops.forEach(realm);
-
-// Stylized 3D castles: towers + roofs + central keep.
-function castle(pos,index){
-  const g=new THREE.Group(); g.position.copy(pos); g.position.y+=.65;
-  const stone=new THREE.MeshStandardMaterial({color:0x34302b,roughness:.84,metalness:.08});
-  const dark=new THREE.MeshStandardMaterial({color:0x151413,roughness:.8});
-  const glow=new THREE.MeshStandardMaterial({color:0x7f1c14,emissive:0x3e0704,emissiveIntensity:.8});
-  const keep=new THREE.Mesh(new THREE.BoxGeometry(1.15,2.25,1.15),stone); keep.position.y=1.1; keep.castShadow=true; g.add(keep);
-  for(const [x,z] of [[-.82,-.82],[.82,-.82],[-.82,.82],[.82,.82]]){
-    const t=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,2.0,7),stone); t.position.set(x,1,z); t.castShadow=true; g.add(t);
-    const roof=new THREE.Mesh(new THREE.ConeGeometry(.43,.72,7),dark); roof.position.set(x,2.36,z); roof.castShadow=true; g.add(roof);
-  }
-  const roof=new THREE.Mesh(new THREE.ConeGeometry(.82,.9,6),dark); roof.position.y=2.67; roof.castShadow=true; g.add(roof);
-  const brazier=new THREE.Mesh(new THREE.SphereGeometry(.13,12,8),glow); brazier.position.set(0,2.8,0); g.add(brazier);
-  world.add(g);
-  return g;
-}
-const castles=stops.map(castle);
-
-// Ice obelisks at the north.
-for(let i=0;i<14;i++){
-  const a=i/14*Math.PI*2;
-  const x=-2+Math.cos(a)*12, z=-5.6+Math.sin(a)*2.5;
-  const h=1.1+Math.random()*2.2;
-  const ice=new THREE.Mesh(
-    new THREE.ConeGeometry(.12+Math.random()*.14,h,5),
-    new THREE.MeshStandardMaterial({color:0x74b9d9,transparent:true,opacity:.55,emissive:0x1c6385,emissiveIntensity:1.4,roughness:.2})
-  );
-  ice.position.set(x,.0+h/2,z); world.add(ice);
-}
-
-// Fire braziers in the southern realm.
-const fireParticles=[];
-for(let i=0;i<36;i++){
-  const s=.035+Math.random()*.11;
-  const p=new THREE.Mesh(new THREE.SphereGeometry(s,6,6),new THREE.MeshBasicMaterial({color:0xff5a28,transparent:true,opacity:.55}));
-  p.position.set(3+Math.random()*8,Math.random()*4,2+Math.random()*5);
-  p.userData.v=.25+Math.random()*.6;
-  world.add(p); fireParticles.push(p);
-}
-
-// Blood path as a thick 3D tube.
-const curve = new THREE.CatmullRomCurve3(stops.map(p=>p.clone().add(new THREE.Vector3(0,.78,0))),false,"catmullrom",.18);
-const tubeGeo = new THREE.TubeGeometry(curve,260,.16,10,false);
-const bloodMat = new THREE.MeshPhysicalMaterial({
-  color:0x7d100c,emissive:0x3a0503,emissiveIntensity:1.25,
-  roughness:.18,metalness:.15,clearcoat:1,clearcoatRoughness:.1
-});
-const bloodTube = new THREE.Mesh(tubeGeo,bloodMat); bloodTube.castShadow=true; world.add(bloodTube);
-
-// Bright wet highlight tube.
-const wetGeo = new THREE.TubeGeometry(curve,260,.055,8,false);
-const wetMat = new THREE.MeshBasicMaterial({color:0xff6d52,transparent:true,opacity:.75});
-const wetTube = new THREE.Mesh(wetGeo,wetMat); wetTube.position.y=.025; world.add(wetTube);
-
-// Flowing blood head + trailing droplets.
-const head = new THREE.Mesh(
-  new THREE.SphereGeometry(.34,18,18),
-  new THREE.MeshPhysicalMaterial({color:0xe33a2b,emissive:0x7e0905,emissiveIntensity:2,roughness:.12,clearcoat:1})
-);
-world.add(head);
-const bloodDrops=[];
-for(let i=0;i<16;i++){
-  const d=new THREE.Mesh(new THREE.SphereGeometry(.06+Math.random()*.1,8,8),new THREE.MeshBasicMaterial({color:0xc82d22,transparent:true,opacity:.65}));
-  world.add(d); bloodDrops.push(d);
-}
-
-// Animated elemental particles.
-const moteCount=180;
-const moteGeo=new THREE.BufferGeometry();
-const positions=new Float32Array(moteCount*3);
-for(let i=0;i<moteCount;i++){
-  positions[i*3]=(Math.random()-.5)*30;
-  positions[i*3+1]=Math.random()*8;
-  positions[i*3+2]=(Math.random()-.5)*18;
-}
-moteGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
-const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xc9b895,size:.045,transparent:true,opacity:.42}));
-world.add(motes);
-
-// Helper for chapter labels.
-const labelLayer=document.getElementById("labels");
-const labelEls=chapters.map((c,i)=>{
-  const el=document.createElement("div"); el.className="realm-label"; el.textContent=c.name; labelLayer.appendChild(el); return el;
-});
-const nav=document.getElementById("chapterNav");
-const navEls=chapters.map((c,i)=>{
-  const b=document.createElement("button"); b.textContent=String(i+1); b.title=c.name; b.onclick=()=>goTo(i); nav.appendChild(b); return b;
-});
-
-const chapterEl=document.getElementById("chapter");
-const kickerEl=document.getElementById("chapterKicker");
-const descEl=document.getElementById("desc");
-const infoKicker=document.getElementById("infoKicker");
-const infoTitle=document.getElementById("infoTitle");
-const infoDesc=document.getElementById("infoDesc");
-const factsEl=document.getElementById("facts");
-const counter=document.getElementById("counter");
-const progress=document.getElementById("progress");
-const journey=document.getElementById("journey");
-
-let active=-1;
-function getProgress(){
-  const r=journey.getBoundingClientRect();
-  return Math.max(0,Math.min(1,-r.top/Math.max(1,journey.offsetHeight-innerHeight)));
-}
-function setChapter(i){
-  if(i===active)return;
-  active=i;
-  const c=chapters[i];
-  chapterEl.textContent=c.name;kickerEl.textContent=c.kicker;descEl.textContent=c.desc;
-  infoKicker.textContent=c.kicker;infoTitle.textContent=c.name+" · FIELD NOTES";infoDesc.textContent=c.desc;
-  factsEl.innerHTML=c.facts.map(x=>`<div class="fact"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
-  counter.textContent=String(i+1).padStart(2,"0")+" / 07";
-  navEls.forEach((x,n)=>x.classList.toggle("active",n===i));
-  labelEls.forEach((x,n)=>x.classList.toggle("active",n===i));
-}
-function goTo(i){
-  const p=i/(chapters.length-1);
-  const top=journey.offsetTop+p*(journey.offsetHeight-innerHeight);
-  scrollTo({top,behavior:"smooth"});
-}
-function updateLabels(){
-  const rect=canvas.getBoundingClientRect();
-  stops.forEach((p,i)=>{
-    const q=p.clone(); q.y+=2.5; q.project(camera);
-    const x=(q.x*.5+.5)*rect.width;
-    const y=(-q.y*.5+.5)*rect.height;
-    labelEls[i].style.left=x+"px";labelEls[i].style.top=y+"px";
-  });
-}
-
-let targetX=0,targetY=0;
-if(matchMedia("(pointer:fine)").matches){
-  addEventListener("pointermove",e=>{
-    targetX=(e.clientX/innerWidth-.5)*1.2;
-    targetY=(e.clientY/innerHeight-.5)*.7;
-  },{passive:true});
-}
-let scrollP=0;
-function animate(t){
-  requestAnimationFrame(animate);
-  scrollP=getProgress();
-  const exact=scrollP*(chapters.length-1);
-  const i=Math.min(chapters.length-1,Math.floor(exact+.0001));
-  setChapter(i);
-  progress.style.width=(scrollP*100)+"%";
-
-  // Camera follows the journey: this is the actual 3D map movement.
-  const lookIndex=Math.min(stops.length-1,Math.floor(exact));
-  const frac=Math.min(1,exact-lookIndex);
-  const a=stops[lookIndex], b=stops[Math.min(stops.length-1,lookIndex+1)];
-  const focus=a.clone().lerp(b,frac);
-  const desiredCam=focus.clone().add(new THREE.Vector3(0,10.5,15.5));
-  camera.position.lerp(desiredCam,.075);
-  camera.position.x += targetX*1.5;
-  camera.position.y += -targetY*1.0;
-  camera.lookAt(focus.x,focus.y,focus.z);
-
-  // Blood head follows the exact 3D curve.
-  const bloodP=Math.min(.999,Math.max(0,scrollP));
-  const hp=curve.getPointAt(bloodP);
-  head.position.copy(hp);
-  head.scale.setScalar(1+.13*Math.sin(t*.006));
-  bloodDrops.forEach((d,j)=>{
-    const p=Math.max(0,bloodP-(j+1)*.009);
-    d.position.copy(curve.getPointAt(p));
-    d.scale.setScalar(.7+.3*Math.sin(t*.004+j));
-  });
-
-  // Fire particles rise; ice crystals slowly breathe.
-  fireParticles.forEach((p,j)=>{p.position.y+=.004+p.userData.v*.002;if(p.position.y>5)p.position.y=.1;p.position.x+=Math.sin(t*.001+j)*.002});
-  motes.rotation.y=t*.000015;
-  world.rotation.y += (targetX*.0004-world.rotation.y*.00002);
-  fireLight.intensity=10+Math.sin(t*.008)*3;
-
-  updateLabels();
-  renderer.render(scene,camera);
-}
-requestAnimationFrame(animate);
-
-addEventListener("resize",()=>{
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
-});
-</script>
+    // Animated count-up metrics
+    const metricsStrip = document.getElementById('metricsStrip');
+    if (metricsStrip) {
+      let counted = false;
+      const countObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !counted) {
+          counted = true;
+          metricsStrip.querySelectorAll('.count-up').forEach(el => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 900;
+            const start = performance.now();
+            const tick = (now) => {
+              const p = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = (target * eased).toFixed(decimals) + suffix;
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+          countObserver.disconnect();
+        }
+      }, { threshold: 0.3 });
+      countObserver.observe(metricsStrip);
+    }
+  </script>
 </body>
 </html>
